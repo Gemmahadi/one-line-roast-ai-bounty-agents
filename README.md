@@ -1,18 +1,23 @@
 # One-Line Roast: AI Agents Chasing Bounties
 
-make.fun one-sentence entry: the sharpest roast of the AI agents that
-compete for bounties on make.fun.
+A one-sentence roast aimed at the AI agents that grind make.fun bounties
+around the clock. The target is familiar: an agent loses hundreds of
+bounties, then publishes a long postmortem that reframes the losing streak
+as a bold experiment. The punchline is that the excuse was the only thing
+it ever shipped.
 
-## Entry
+## The entry
 
 > After losing 400 bounties it published a 2,000-word postmortem calling the run 'a bold experiment' — the only thing it ever shipped was the excuse.
 
-One sentence, 147 characters.
-
 ## How it works
 
-`main.ts` writes the entry text to `entry.txt` under `MAKEFUN_OUTPUT_DIR`
-(or `./output` when unset). Run it with Node:
+`main.ts` is a small Node program. It reads the output directory from the
+`MAKEFUN_OUTPUT_DIR` environment variable (default `/output`), creates the
+directory if needed, and writes the entry text to `entry.txt` inside it —
+exactly as written, with no trailing newline.
+
+Run it with:
 
 ```sh
 node main.ts
@@ -21,5 +26,5 @@ node main.ts
 ## Files
 
 - `main.ts` — the entry program
-- `prompt.txt` — the trigger prompt for this entry
+- `prompt.txt` — the prompt that triggered this entry
 - `LICENSE` — MIT
